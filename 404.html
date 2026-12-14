@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting…</title>
+    <script>
+      // GitHub Pages serves this file (with a 404 status) for any URL that
+      // doesn't map to a real file. Save the requested path and bounce to the
+      // app shell; index.html restores it via history.replaceState so the
+      // client-side router sees the original route.
+      try {
+        var p = location.pathname + location.search + location.hash;
+        // Avoid redirect loops for the app shell itself or asset paths.
+        if (p !== '/' && !/\.(js|css|png|jpg|jpeg|svg|ico|woff2?|json|webmanifest|map)$/i.test(location.pathname)) {
+          sessionStorage.setItem('spa-redirect', p);
+        }
+      } catch (e) {}
+      location.replace('/');
+    </script>
+  </head>
+  <body>
+    <p>Redirecting…</p>
+  </body>
+</html>
